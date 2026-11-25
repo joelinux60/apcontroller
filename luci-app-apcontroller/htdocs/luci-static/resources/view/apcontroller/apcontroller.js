@@ -950,28 +950,7 @@ return view.extend({
 			ev?.preventDefault();
 
 			const newSid = nextFreeSid('wifi', uci.sections('apcontroller', 'wifi').length);
-			this.map.data.add('apcontroller', 'wifi', newSid);
-
-			return this.map.reset().then(() => {
-				const row = document.querySelector('[data-section-id="' + newSid + '"]');
-				if (row) {
-					const editBtn = row.querySelector('button[title="Edit"], .cbi-button.cbi-button-edit');
-					if (editBtn) editBtn.click();
-
-					setTimeout(() => {
-						const modal = document.querySelector('.modal');
-						if (modal) {
-							const dismissBtn = modal.querySelector('.btn, .cbi-button.cbi-button-reset');
-							if (dismissBtn) {
-								dismissBtn.addEventListener('click', () => {
-									this.map.data.remove('apcontroller', newSid);
-									this.map.reset();
-								}, { once: true });
-							}
-						}
-					}, 50);
-				}
-			});
+			return form.GridSection.prototype.handleAdd.call(this, ev, newSid);
 		};
 
 		o = s.taboption('wifi', form.Value, 'name', _('Name'), _('User-readable description'));
